@@ -255,7 +255,13 @@ probar("12. promedio([])", promedio([]), 0);
 // Devuelve el mayor número de un arreglo SIN usar Math.max.
 // ------------------------------------------------------------
 function maximo(numeros) {
-  // TU CÓDIGO AQUÍ
+  if(numeros.length==0) return undefined
+
+  let maxNumber = numeros[0];
+  numeros.forEach(num=>{
+    if(num > maxNumber) maxNumber = num
+  })
+  return maxNumber
 }
 probar("13. maximo([3, 9, 2])", maximo([3, 9, 2]), 9);
 probar("13. maximo([-5, -1, -8])", maximo([-5, -1, -8]), -1);
@@ -267,7 +273,13 @@ probar("13. maximo([7])", maximo([7]), 7);
 // Recuerda cuáles son falsy: false, 0, '', null, undefined, NaN.
 // ------------------------------------------------------------
 function contarVerdaderos(valores) {
-  // TU CÓDIGO AQUÍ
+  let count = 0;
+  for(const v of valores){
+   /*  if(v!==null && v!==undefined && v!==0 && v!=='' && !Number.isNaN(v) && v!==false) count ++ */
+   if(Boolean(v)) count ++
+  }
+
+  return count
 }
 probar(
   "14. mezcla de valores",
@@ -280,16 +292,16 @@ probar(
 // ANTES de ejecutar, escribe en un papel qué crees que imprime cada línea.
 // Luego corre el archivo y compara. Anota cuáles fallaste.
 // ------------------------------------------------------------
-console.log("--- Ejercicio 15: predicciones ---");
-console.log(0 == "0");
-console.log(0 === "0");
-console.log(null == undefined);
-console.log(null === undefined);
-console.log("5" + 3);
-console.log("5" - 3);
-console.log(typeof NaN);
-console.log(NaN === NaN);
-console.log(0.1 + 0.2 === 0.3);
+console.log("--- Ejercicio 15: predicciones ---"); 
+console.log(0 == "0"); //true
+console.log(0 === "0"); //False
+console.log(null == undefined); //true
+console.log(null === undefined); //False
+console.log("5" + 3); //53
+console.log("5" - 3); //2
+console.log(typeof NaN); //undefined
+console.log(NaN === NaN); //false
+console.log(0.1 + 0.2 === 0.3); //true
 console.log("--- fin del ejercicio 15 ---");
 
 // ------------------------------------------------------------
@@ -297,8 +309,8 @@ console.log("--- fin del ejercicio 15 ---");
 // Devuelve "Hola, <nombre>!". Si no se pasa nombre, usa 'invitado'.
 // Debes usar un parámetro por defecto en la firma de la función.
 // ------------------------------------------------------------
-function saludarConDefecto(/* ESCRIBE AQUÍ EL PARÁMETRO */) {
-  // TU CÓDIGO AQUÍ
+function saludarConDefecto(nombre = 'invitado') {
+  return `Hola, ${nombre}!`
 }
 probar("16. sin nombre", saludarConDefecto(), "Hola, invitado!");
 probar("16. 'Eva'", saludarConDefecto("Eva"), "Hola, Eva!");
@@ -308,7 +320,14 @@ probar("16. 'Eva'", saludarConDefecto("Eva"), "Hola, Eva!");
 // Devuelve el texto con la primera letra en mayúscula y el resto en minúscula.
 // ------------------------------------------------------------
 function capitalizar(texto) {
-  // TU CÓDIGO AQUÍ
+  let formattedText = texto.toLowerCase()
+  formattedText = formattedText.split("")
+
+  if(formattedText.length==0) return ""
+
+  formattedText[0] = formattedText[0].toUpperCase()
+  
+  return formattedText.join("")
 }
 probar("17. 'hOLA'", capitalizar("hOLA"), "Hola");
 probar("17. 'javascript'", capitalizar("javascript"), "Javascript");
@@ -319,7 +338,8 @@ probar("17. ''", capitalizar(""), "");
 // Cuenta las palabras de un texto. Ojo: ''.split(' ') da [''] (longitud 1).
 // ------------------------------------------------------------
 function contarPalabras(texto) {
-  // TU CÓDIGO AQUÍ
+  const words = texto.trim().split(" ").filter(e=> e!=='')
+  return words.length
 }
 probar("18. '  hola   mundo  '", contarPalabras("  hola   mundo  "), 2);
 probar("18. 'JavaScript es genial'", contarPalabras("JavaScript es genial"), 3);
