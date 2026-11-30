@@ -150,10 +150,16 @@ probar("7. sumarHasta(1)", sumarHasta(1), 1);
 // ------------------------------------------------------------
 function contarVocales(texto) {
   const formatedText = texto.toLowerCase()
-  const splitText = formatedText.split('')
+  let vowels = 0;
+
+  /*  const splitText = formatedText.split('')
   let vowels = 0;
   for(let l = 0; l< splitText.length; l++){
     if(splitText[l]=='a' ||splitText[l]=='e' || splitText[l]=='i' || splitText[l]=='o' || splitText[l]== 'u') vowels ++;
+  }
+  return vowels */
+  for(let l = 0; l<formatedText.length; l++){
+    if('aeiou'.includes(formatedText[l])) vowels++
   }
   return vowels
 }
@@ -166,7 +172,8 @@ probar("8. 'xyz'", contarVocales("xyz"), 0);
 // Invierte un texto. Pista: split, reverse, join.
 // ------------------------------------------------------------
 function invertirTexto(texto) {
-  // TU CÓDIGO AQUÍ
+  const inveredText = texto.split('').reverse().join('');
+  return inveredText
 }
 probar("9. 'hola'", invertirTexto("hola"), "aloh");
 probar("9. 'JavaScript'", invertirTexto("JavaScript"), "tpircSavaJ");
@@ -178,7 +185,12 @@ probar("9. ''", invertirTexto(""), "");
 // ignorando mayúsculas y espacios.
 // ------------------------------------------------------------
 function esPalindromo(texto) {
-  // TU CÓDIGO AQUÍ
+  const formattedText = texto.toLowerCase().replaceAll(" ","")
+  const reversedText = formattedText.split("").reverse().join("")
+
+  if(reversedText === formattedText) return true
+
+  return false
 }
 probar("10. 'Anita lava la tina'", esPalindromo("Anita lava la tina"), true);
 probar("10. 'Somos o no somos'", esPalindromo("Somos o no somos"), true);
@@ -192,7 +204,14 @@ probar("10. 'hola'", esPalindromo("hola"), false);
 //   múltiplos de 3 y 5 → 'FizzBuzz' | los demás → el número
 // ------------------------------------------------------------
 function fizzBuzz(n) {
-  // TU CÓDIGO AQUÍ
+  const result = []
+  for(let num = 1; num<=n; num++){
+    if(num %3==0 && num%5==0) result.push("FizzBuzz")
+    else if(num%3==0) result.push("Fizz")
+    else if(num%5==0) result.push("Buzz")
+    else result.push(num)
+  }
+  return result
 }
 probar("11. fizzBuzz(5)", fizzBuzz(5), [1, 2, "Fizz", 4, "Buzz"]);
 probar("11. fizzBuzz(15)", fizzBuzz(15), [
@@ -219,7 +238,12 @@ probar("11. fizzBuzz(15)", fizzBuzz(15), [
 // Si el arreglo está vacío, devuelve 0.
 // ------------------------------------------------------------
 function promedio(numeros) {
-  // TU CÓDIGO AQUÍ
+  let sum = 0;
+  if(numeros.length>0) {
+    numeros.forEach(num => sum+=num);
+    return sum/numeros.length
+  } 
+  return 0
 }
 probar("12. promedio([2, 4, 6])", promedio([2, 4, 6]), 4);
 probar("12. promedio([10])", promedio([10]), 10);
