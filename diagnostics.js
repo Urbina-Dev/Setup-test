@@ -38,7 +38,7 @@ probar("1. saludar Luis", saludar("Luis"), "Hola, Luis!");
 // Devuelve true si el número es par, false si es impar.
 // ------------------------------------------------------------
 function esPar(n) {
-  return n % 2 == 0;
+  return n % 2 === 0;
 }
 probar("2. esPar(4)", esPar(4), true);
 probar("2. esPar(7)", esPar(7), false);
@@ -61,10 +61,10 @@ probar("3. mayorDeTres(-1, -5, -3)", mayorDeTres(-1, -5, -3), -1);
 // para arreglos y para null. Aquí quiero 'array' y 'null' en esos casos.
 // ------------------------------------------------------------
 function tipoDe(valor) {
-  const value = typeof valor;
-  if (value == "object") return "null";
+  if (valor === null) return "null";
+  if (Array.isArray(valor)) return "array";
 
-  return value.toString();
+  return typeof valor;
 }
 probar("4. tipoDe(5)", tipoDe(5), "number");
 probar("4. tipoDe('hola')", tipoDe("hola"), "string");
@@ -81,7 +81,7 @@ probar("4. tipoDe({})", tipoDe({}), "object");
 // ------------------------------------------------------------
 function clasificarEdad(edad) {
   if (edad < 12) return "niño";
-  else if (edad >= 12 && edad < 18) return "adolescente";
+  else if (edad < 18) return "adolescente";
   else if (edad < 65) return "adulto";
   else return "adulto mayor";
 }
@@ -101,25 +101,18 @@ function nombreDia(n) {
   switch (n) {
     case 1:
       return "lunes";
-      break;
     case 2:
       return "martes";
-      break;
     case 3:
       return "miercoles";
-      break;
     case 4:
       return "jueves";
-      break;
     case 5:
       return "viernes";
-      break;
     case 6:
       return "sabado";
-      break;
     case 7:
       return "domingo";
-      break;
     default:
       return "inválido";
   }
@@ -172,8 +165,8 @@ probar("8. 'xyz'", contarVocales("xyz"), 0);
 // Invierte un texto. Pista: split, reverse, join.
 // ------------------------------------------------------------
 function invertirTexto(texto) {
-  const inveredText = texto.split('').reverse().join('');
-  return inveredText
+  const invertedText = texto.split('').reverse().join('');
+  return invertedText
 }
 probar("9. 'hola'", invertirTexto("hola"), "aloh");
 probar("9. 'JavaScript'", invertirTexto("JavaScript"), "tpircSavaJ");
