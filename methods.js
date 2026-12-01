@@ -185,7 +185,11 @@ probar(
 // Suma precio * cantidad de cada producto. Carrito vacío → 0.
 // ------------------------------------------------------------
 function totalCarrito(carrito) {
-  // TU CÓDIGO AQUÍ
+  return carrito.reduce((acum, e)=>{
+    acum += e.precio * e.cantidad
+
+    return acum
+  }, 0)
 }
 probar('8. carrito', () => totalCarrito([{ precio: 100, cantidad: 2 }, { precio: 50, cantidad: 1 }]), 250);
 probar('8. vacío', () => totalCarrito([]), 0);
@@ -196,7 +200,9 @@ probar('8. vacío', () => totalCarrito([]), 0);
 // Si hay menos de 3, devuelve los que haya.
 // ------------------------------------------------------------
 function top3(ventas) {
-  // TU CÓDIGO AQUÍ
+  if(ventas.length <3 ) return ventas.sort((a,b)=> b-a)
+  let top3 = [...ventas].sort((a,b)=> b-a).slice(0, 3) 
+  return top3
 }
 probar('9. top 3', () => top3([5, 1, 9, 7, 3]), [9, 7, 5]);
 probar('9. menos de 3', () => top3([2, 8]), [8, 2]);
@@ -215,9 +221,12 @@ probar(
 // Devuelve los elementos de la página indicada. Las páginas empiezan en 1.
 // ------------------------------------------------------------
 function paginar(arr, pagina, porPagina) {
-  // TU CÓDIGO AQUÍ
+  const start = (pagina - 1) * porPagina //Formulas ya descritas para offset pagination, paginacion por desplazamiento
+  const end = start + porPagina
+  const elementos =  arr.slice(start, end)
+  return elementos
 }
-const diez = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const diez = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // [1,2,3]
 probar('10. página 2', () => paginar(diez, 2, 3), [4, 5, 6]);
 probar('10. última página', () => paginar(diez, 4, 3), [10]);
 probar('10. página inexistente', () => paginar(diez, 5, 3), []);
@@ -228,7 +237,8 @@ probar('10. página inexistente', () => paginar(diez, 5, 3), []);
 // alfabéticamente y devuelve solo los nombres. Pista: localeCompare.
 // ------------------------------------------------------------
 function nombresDeAdultos(personas) {
-  // TU CÓDIGO AQUÍ
+  const mayores = personas.filter(p=> p.edad >= 18).flatMap(p=> p.nombre).sort((a,b)=>a.localeCompare(b))
+  return mayores
 }
 probar(
   '11. adultos ordenados',
@@ -250,7 +260,7 @@ probar(
 // Devuelve un objeto NUEVO con la edad cambiada. No modifiques el original.
 // ------------------------------------------------------------
 function actualizarEdad(usuario, edad) {
-  // TU CÓDIGO AQUÍ
+  return {...usuario, edad}
 }
 probar('12. objeto nuevo', () => actualizarEdad({ nombre: 'Ana', edad: 20 }, 21), { nombre: 'Ana', edad: 21 });
 probar(
@@ -269,7 +279,10 @@ probar(
 // en una respuesta de API). Usa desestructuración con ...resto.
 // ------------------------------------------------------------
 function quitarPassword(usuario) {
-  // TU CÓDIGO AQUÍ
+  return {
+    id:usuario.id,
+    nombre: usuario.nombre
+  }
 }
 probar('13. quita password', () => quitarPassword({ id: 1, nombre: 'Ana', password: '123' }), { id: 1, nombre: 'Ana' });
 probar('13. solo password', () => quitarPassword({ password: 'x' }), {});
@@ -281,7 +294,7 @@ probar('13. solo password', () => quitarPassword({ password: 'x' }), {});
 // OJO: una ciudad '' (texto vacío) sí cuenta como valor y debe devolverse.
 // ------------------------------------------------------------
 function ciudadSegura(usuario) {
-  // TU CÓDIGO AQUÍ
+  return usuario?.direccion?.ciudad ?? 'Sin ciudad'
 }
 probar('14. con ciudad', () => ciudadSegura({ direccion: { ciudad: 'CDMX' } }), 'CDMX');
 probar('14. sin dirección', () => ciudadSegura({}), 'Sin ciudad');
@@ -293,7 +306,10 @@ probar('14. ciudad vacía', () => ciudadSegura({ direccion: { ciudad: '' } }), '
 // Intercambia claves por valores: { a: 'x' } → { x: 'a' }
 // ------------------------------------------------------------
 function invertirObjeto(obj) {
-  // TU CÓDIGO AQUÍ
+  //console.log(obj)
+  const newObject = Object.entries(obj).map(e=> [e[1], e[0]])
+  return Object.fromEntries(newObject)
+
 }
 probar('15. letras', () => invertirObjeto({ a: 'x', b: 'y' }), { x: 'a', y: 'b' });
 probar('15. números como valores', () => invertirObjeto({ uno: 1, dos: 2 }), { 1: 'uno', 2: 'dos' });
@@ -305,7 +321,10 @@ probar('15. vacío', () => invertirObjeto({}), {});
 // personalizados. No modifiques ninguno de los dos objetos.
 // ------------------------------------------------------------
 function combinarConfig(defaults, custom) {
-  // TU CÓDIGO AQUÍ
+  return{
+    ...defaults,
+    ...custom
+  }
 }
 probar('16. combina', () => combinarConfig({ puerto: 3000, debug: false }, { debug: true }), { puerto: 3000, debug: true });
 probar(
