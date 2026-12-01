@@ -111,7 +111,10 @@ probar('2. vacío', () => contarOcurrencias([]), {});
 // Devuelve el elemento cuyo id coincida, o null si no existe.
 // ------------------------------------------------------------
 function buscarPorId(items, id) {
-  // TU CÓDIGO AQUÍ
+  const element = items.find(i=> i.id === id)
+  if(element) return element
+
+  return null
 }
 const items = [{ id: 1, n: 'x' }, { id: 2, n: 'y' }];
 probar('3. existe', () => buscarPorId(items, 2), { id: 2, n: 'y' });
@@ -122,7 +125,7 @@ probar('3. no existe', () => buscarPorId(items, 9), null);
 // Devuelve true si TODAS las personas tienen 18 años o más.
 // ------------------------------------------------------------
 function todosAdultos(personas) {
-  // TU CÓDIGO AQUÍ
+  return personas.every(p=> p.edad >= 18)
 }
 probar('4. todos adultos', () => todosAdultos([{ edad: 20 }, { edad: 18 }]), true);
 probar('4. hay un menor', () => todosAdultos([{ edad: 20 }, { edad: 17 }]), false);
@@ -132,8 +135,9 @@ probar('4. hay un menor', () => todosAdultos([{ edad: 20 }, { edad: 17 }]), fals
 // Devuelve true si AL MENOS un usuario tiene rol 'admin'.
 // ------------------------------------------------------------
 function hayAdmin(usuarios) {
-  // TU CÓDIGO AQUÍ
+  return usuarios.some(u=> u.rol == 'admin')
 }
+
 probar('5. hay admin', () => hayAdmin([{ rol: 'user' }, { rol: 'admin' }]), true);
 probar('5. no hay admin', () => hayAdmin([{ rol: 'user' }]), false);
 probar('5. vacío', () => hayAdmin([]), false);
@@ -143,7 +147,7 @@ probar('5. vacío', () => hayAdmin([]), false);
 // Cada post tiene un arreglo `tags`. Devuelve UN solo arreglo con todos.
 // ------------------------------------------------------------
 function todosLosTags(posts) {
-  // TU CÓDIGO AQUÍ
+  return posts.flatMap(p=> p.tags)
 }
 probar(
   '6. tags',
@@ -156,7 +160,14 @@ probar(
 // Agrupa los NOMBRES de los productos por categoría.
 // ------------------------------------------------------------
 function agruparPorCategoria(productos) {
-  // TU CÓDIGO AQUÍ
+  return productos.reduce((acum, p)=>{
+    if(acum[p.categoria]){
+      acum[p.categoria] = [...acum[p.categoria], p.nombre]
+    }else{
+      acum[p.categoria] = [p.nombre]
+    }
+    return acum
+  }, {})
 }
 probar(
   '7. agrupar',
