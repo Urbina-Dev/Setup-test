@@ -88,6 +88,19 @@ probar('1. sumar([])', () => sumar([]), 0);
 // Ejemplo: ['a', 'b', 'a'] → { a: 2, b: 1 }
 // ------------------------------------------------------------
 function contarOcurrencias(arr) {
+    const result =  arr.reduce((acc, current)=>{
+    if(acc[current]){
+        acc[current]++
+    }else{
+        acc[current] = 1
+    }
+
+    return acc
+  },{})
+
+  //console.log(JSON.stringify(result, null, 2))
+  //console.table(result)
+  return result
   
 }
 probar('2. letras', () => contarOcurrencias(['a', 'b', 'a', 'c', 'a']), { a: 3, b: 1, c: 1 });
