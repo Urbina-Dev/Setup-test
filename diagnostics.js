@@ -351,7 +351,12 @@ probar("18. ''", contarPalabras(""), 0);
 // Respeta ese orden de propiedades.
 // ------------------------------------------------------------
 function crearPersona(nombre, edad) {
-  // TU CÓDIGO AQUÍ
+  const person = {
+    nombre, 
+    edad,
+    esMayor: edad>=18 
+  }
+  return person
 }
 probar("19. Ana, 20", crearPersona("Ana", 20), {
   nombre: "Ana",
@@ -370,7 +375,13 @@ probar("19. Leo, 15", crearPersona("Leo", 15), {
 // Pista: Object.values.
 // ------------------------------------------------------------
 function sumarValores(obj) {
-  // TU CÓDIGO AQUÍ
+  if(Object.values.length==0) return []
+  
+  let counter = 0;
+  for(const value of Object.values(obj)){
+    counter += value
+  }
+  return counter
 }
 probar("20. {a:1, b:2, c:3}", sumarValores({ a: 1, b: 2, c: 3 }), 6);
 probar("20. {}", sumarValores({}), 0);
@@ -381,7 +392,8 @@ probar("20. {x:10, y:-4}", sumarValores({ x: 10, y: -4 }), 6);
 // Devuelve un arreglo nuevo sin elementos repetidos, conservando el orden.
 // ------------------------------------------------------------
 function eliminarDuplicados(arr) {
-  // TU CÓDIGO AQUÍ
+  const uniqueNumbers = new Set(arr)
+  return [...uniqueNumbers]
 }
 probar("21. [1, 2, 2, 3, 1]", eliminarDuplicados([1, 2, 2, 3, 1]), [1, 2, 3]);
 probar("21. ['a', 'b', 'a']", eliminarDuplicados(["a", "b", "a"]), ["a", "b"]);
@@ -393,10 +405,16 @@ probar("21. []", eliminarDuplicados([]), []);
 // Si inicio es mayor que fin, devuelve [].
 // ------------------------------------------------------------
 function rango(inicio, fin) {
-  // TU CÓDIGO AQUÍ
+  const range = []
+  for(let start = inicio; start<=fin; start++){
+    range.push(start)
+  }
+   
+  return range
 }
 probar("22. rango(1, 5)", rango(1, 5), [1, 2, 3, 4, 5]);
 probar("22. rango(3, 3)", rango(3, 3), [3]);
+//probar("22. rango(3, 3)", rango(10, 34), [3]);
 probar("22. rango(5, 1)", rango(5, 1), []);
 
 // ------------------------------------------------------------
@@ -404,7 +422,8 @@ probar("22. rango(5, 1)", rango(5, 1), []);
 // Devuelve un arreglo nuevo con cada nombre en MAYÚSCULAS.
 // ------------------------------------------------------------
 function nombresEnMayuscula(nombres) {
-  // TU CÓDIGO AQUÍ
+  const capitalizedNames = nombres.map(n=> n.toUpperCase())
+  return capitalizedNames
 }
 probar("23. ana, luis", nombresEnMayuscula(["ana", "luis"]), ["ANA", "LUIS"]);
 probar("23. []", nombresEnMayuscula([]), []);
@@ -415,7 +434,8 @@ probar("23. []", nombresEnMayuscula([]), []);
 // Trampa: sort() sin función compara como texto ([10, 9, 1] queda [1, 10, 9]).
 // ------------------------------------------------------------
 function ordenarNumeros(numeros) {
-  // TU CÓDIGO AQUÍ
+  const numbersCopy = [...numeros]
+  return numbersCopy.sort((a,b)=> a-b)
 }
 probar(
   "24. ordena bien",
