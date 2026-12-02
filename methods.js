@@ -343,8 +343,8 @@ probar(
 // "<nombre> (<edad>) vive en <ciudad>". Si no hay edad, usa 18.
 // Debes desestructurar directamente en los paréntesis de la función.
 // ------------------------------------------------------------
-function presentar(/* ESCRIBE AQUÍ LA DESESTRUCTURACIÓN */) {
-  // TU CÓDIGO AQUÍ
+function presentar({nombre, edad, direccion:{ciudad}}) {
+  return `${nombre} (${edad??'18'}) vive en ${ciudad}` 
 }
 probar('17. completo', () => presentar({ nombre: 'Ana', edad: 30, direccion: { ciudad: 'CDMX' } }), 'Ana (30) vive en CDMX');
 probar('17. edad por defecto', () => presentar({ nombre: 'Leo', direccion: { ciudad: 'GDL' } }), 'Leo (18) vive en GDL');
@@ -360,7 +360,17 @@ probar('17. edad por defecto', () => presentar({ nombre: 'Leo', direccion: { ciu
 // Cada contador debe ser independiente. Valor inicial por defecto: 0.
 // ------------------------------------------------------------
 function crearContador(inicial = 0) {
-  // TU CÓDIGO AQUÍ
+  return{
+    incrementar(){
+      inicial++
+    },
+    decrementar(){
+      inicial--
+    },
+    valor(){
+      return inicial
+    }
+  }
 }
 probar(
   '18. contador con inicial',
@@ -389,7 +399,7 @@ probar(
 // crearMultiplicador(2) devuelve una función que multiplica por 2.
 // ------------------------------------------------------------
 function crearMultiplicador(factor) {
-  // TU CÓDIGO AQUÍ
+  return (number)=> factor*number
 }
 probar(
   '19. doble y triple',
@@ -408,7 +418,17 @@ probar(
 // sin volver a ejecutarla. (Idea usada para inicializar conexiones.)
 // ------------------------------------------------------------
 function unaVez(fn) {
-  // TU CÓDIGO AQUÍ
+  let ejecutada = false
+  let value = 0
+
+  return ()=>{
+    if(!ejecutada){
+      value = fn()
+      ejecutada = true
+    }
+    return value
+  }
+
 }
 probar(
   '20. ejecuta una sola vez',
@@ -432,9 +452,15 @@ probar(
 // Pista: parámetros rest (...funciones) y reduce.
 // ------------------------------------------------------------
 function pipe(...funciones) {
-  // TU CÓDIGO AQUÍ
+  return (valor)=>{
+    return funciones.reduce((acum, f)=>{
+      return f(acum)
+    }, valor)
+  }
 }
-probar('21. suma y multiplica', () => pipe((x) => x + 1, (x) => x * 2)(3), 8);
+probar('21. suma y multiplica', () => {
+  pipe((x) => x + 1, (x) => x * 2)(3)
+}, 8);
 probar('21. textos', () => pipe((s) => s.trim(), (s) => s.toUpperCase())('  hola '), 'HOLA');
 probar('21. sin funciones', () => pipe()(5), 5);
 
