@@ -633,7 +633,19 @@ probarAsync(
 // (Se usa para llamadas de red que a veces fallan.)
 // ------------------------------------------------------------
 async function conReintentos(fn, intentos) {
-  // TU CÓDIGO AQUÍ
+  //let tries = 0
+  let lastError
+  for (let tries = 0; tries < intentos; tries++) {
+    try {
+      const result = await fn()
+      //console.log(result)
+      return result
+    } catch (error) {
+      lastError = error
+    }
+  }
+
+  throw lastError
 }
 probarAsync(
   '29. reintenta hasta tener éxito',
@@ -663,7 +675,11 @@ probarAsyncError(
 // si ese usuario no existe. Una falla NO debe tumbar las demás.
 // ------------------------------------------------------------
 async function nombresOpcionales(ids) {
-  // TU CÓDIGO AQUÍ
+  const promises = ids.map(id=> obtenerNombre(id))
+  const results = await Promise.allSettled(promises)
+  
+  //return names.map(r=> r.value ?? null)
+  return results.map(r=> r.status='fulfilled'? r.value: null)
 }
 probarAsync('30. mezcla de existentes e inexistentes', () => nombresOpcionales([1, 99, 2]), ['Ana', null, 'Luis']);
 
@@ -675,7 +691,9 @@ probarAsync('30. mezcla de existentes e inexistentes', () => nombresOpcionales([
 // 3. Devuelve un arreglo con solo el campo `name` de cada usuario
 // ------------------------------------------------------------
 async function obtenerNombresDeAPI() {
-  // TU CÓDIGO AQUÍ
+  const result = await fetch(`https://jsonplaceholder.typicode.com/users`)
+  const data = await result.json()
+  return data.map(u=> u.name)
 }
 probarAsync(
   '31. fetch a la API',
