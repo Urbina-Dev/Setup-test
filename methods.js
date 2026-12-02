@@ -580,7 +580,8 @@ cola.push(async () => {
 // Si el usuario no existe, deja que el error se propague (no lo captures).
 // ------------------------------------------------------------
 async function obtenerNombre(id) {
-  // TU CÓDIGO AQUÍ
+  const result = await buscarUsuarioEnBD(id)
+  return result.nombre
 }
 probarAsync('26. id 1', () => obtenerNombre(1), 'Ana');
 probarAsync('26. id 3', () => obtenerNombre(3), 'Eva');
@@ -591,7 +592,12 @@ probarAsyncError('26. id inexistente propaga el error', () => obtenerNombre(99),
 // Igual que el anterior, pero si el usuario no existe devuelve 'Desconocido'.
 // ------------------------------------------------------------
 async function obtenerNombreSeguro(id) {
-  // TU CÓDIGO AQUÍ
+  try {
+    const result = await buscarUsuarioEnBD(id)
+    return result.nombre
+  } catch (error) {
+    return "Desconocido"
+  }
 }
 probarAsync('27. existe', () => obtenerNombreSeguro(2), 'Luis');
 probarAsync('27. no existe', () => obtenerNombreSeguro(99), 'Desconocido');
@@ -603,7 +609,10 @@ probarAsync('27. no existe', () => obtenerNombreSeguro(99), 'Desconocido');
 // tardar cerca de 50 ms, no 200 ms. Pista: map + Promise.all.
 // ------------------------------------------------------------
 async function obtenerNombres(ids) {
-  // TU CÓDIGO AQUÍ
+  const promesas = ids.map(id=> obtenerNombreSeguro(id))
+  const results = await Promise.all(promesas)
+  //console.log(results)
+  return results
 }
 probarAsync('28. nombres', () => obtenerNombres([1, 2, 3, 4]), ['Ana', 'Luis', 'Eva', 'Pablo']);
 probarAsync(
