@@ -562,7 +562,7 @@ cola.push(async () => {
   console.log('A');
   setTimeout(() => console.log('B'), 0);
   Promise.resolve().then(() => console.log('C'));
-  console.log('D');
+  console.log('D'); // A, D, E, G, C, F, B
   async function f() {
     console.log('E');
     await null;
