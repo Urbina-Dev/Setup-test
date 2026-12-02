@@ -703,21 +703,3 @@ probarAsync(
   },
   [10, 'Leanne Graham']
 );
-
-// ============================================================
-// SECCIÓN F: MÓDULOS (ejercicio 32, hazlo en archivos aparte)
-// ============================================================
-// 32. En tu carpeta crea estos archivos y haz que funcionen:
-//   a) package.json con  "type": "module"  (npm init -y y agrégalo)
-//   b) utils.js que EXPORTE (con nombre) dos funciones: sumar y restar,
-//      y un export default con una función saludar(nombre)
-//   c) main.js que las IMPORTE y las use con console.log
-//   d) Córrelo con:  node main.js
-// Pregúntate: ¿qué diferencia hay entre export nombrado y export default?
-// Cuando lo logres, pégame tu utils.js y main.js.
-// ============================================================
-
-(async () => {
-  for (const tarea of cola) await tarea();
-  console.log(`\nResultado: ${aprobados}/${total} pruebas correctas`);
-})();
