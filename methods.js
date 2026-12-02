@@ -459,7 +459,10 @@ function pipe(...funciones) {
   }
 }
 probar('21. suma y multiplica', () => {
-  pipe((x) => x + 1, (x) => x * 2)(3)
+  return pipe(
+    (x) => x + 1,
+    (x) => x * 2
+  )(3)
 }, 8);
 probar('21. textos', () => pipe((s) => s.trim(), (s) => s.toUpperCase())('  hola '), 'HOLA');
 probar('21. sin funciones', () => pipe()(5), 5);
@@ -474,7 +477,9 @@ probar('21. sin funciones', () => pipe()(5), 5);
 // 'No se puede dividir entre cero'.
 // ------------------------------------------------------------
 function dividir(a, b) {
-  // TU CÓDIGO AQUÍ
+  //let result = a/b
+  if(b==0) throw new Error('No se puede dividir entre cero')
+  return a/b
 }
 probar('22. 10 / 2', () => dividir(10, 2), 5);
 probarError('22. entre cero', () => dividir(1, 0), 'No se puede dividir entre cero');
@@ -485,7 +490,11 @@ probarError('22. entre cero', () => dividir(1, 0), 'No se puede dividir entre ce
 // JSON válido, devuelve null en vez de romper el programa.
 // ------------------------------------------------------------
 function parsearJSONSeguro(texto) {
-  // TU CÓDIGO AQUÍ
+  try{
+    return JSON.parse(texto)
+  }catch{
+    return null
+  }
 }
 probar('23. objeto', () => parsearJSONSeguro('{"a":1}'), { a: 1 });
 probar('23. arreglo', () => parsearJSONSeguro('[1,2]'), [1, 2]);
@@ -501,7 +510,16 @@ probar('23. inválido', () => parsearJSONSeguro('esto no es json'), null);
 // Si todo está bien, devuelve [].
 // ------------------------------------------------------------
 function validarUsuario(usuario) {
-  // TU CÓDIGO AQUÍ
+  const{nombre, email,edad} = usuario
+  let errors = []
+  if(!nombre || nombre.trim().length==0) {
+    errors.push("El nombre es obligatorio")
+  }
+  if(!email.includes("@")){
+    errors.push("Email inválido")
+  }
+  if(edad <= 0 || typeof(edad)!=='number' ) errors.push("Edad inválida")
+  return errors
 }
 probar('24. válido', () => validarUsuario({ nombre: 'Ana', email: 'ana@mail.com', edad: 25 }), []);
 probar('24. nombre vacío', () => validarUsuario({ nombre: '  ', email: 'a@b.com', edad: 20 }), ['El nombre es obligatorio']);
